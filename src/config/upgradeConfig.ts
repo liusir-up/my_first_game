@@ -1,0 +1,81 @@
+import type { UpgradeOption } from '../utils/types';
+
+export const upgradeOptions: UpgradeOption[] = [
+  {
+    id: 'attackPower',
+    name: '能量涌动',
+    description: '攻击力提升 10%。',
+    rarity: 'common',
+    weight: 18,
+  },
+  {
+    id: 'attackSpeed',
+    name: '高速施法',
+    description: '攻击速度提升 10%。',
+    rarity: 'common',
+    weight: 18,
+  },
+  {
+    id: 'moveSpeed',
+    name: '相位步伐',
+    description: '移动速度提升 8%。',
+    rarity: 'common',
+    weight: 14,
+  },
+  {
+    id: 'maxHp',
+    name: '生命核心',
+    description: '最大生命值 +20，并回复 20 点生命。',
+    rarity: 'common',
+    weight: 14,
+  },
+  {
+    id: 'projectileCount',
+    name: '分裂齐射',
+    description: '魔法飞弹额外发射 1 枚投射物。',
+    rarity: 'rare',
+    weight: 8,
+  },
+  {
+    id: 'unlockOrbitShield',
+    name: '旋转护盾',
+    description: '解锁或升级围绕玩家旋转的护盾。',
+    rarity: 'rare',
+    weight: 7,
+  },
+  {
+    id: 'unlockFlameZone',
+    name: '火焰区域',
+    description: '解锁或升级持续灼烧敌人的火焰区域。',
+    rarity: 'epic',
+    weight: 5,
+  },
+  {
+    id: 'unlockShotgun',
+    name: '散射射击',
+    description: '解锁或升级扇形弹幕，一次发射多枚子弹。',
+    rarity: 'rare',
+    weight: 7,
+  },
+  {
+    id: 'unlockLaserBeam',
+    name: '激光射线',
+    description: '解锁或升级持续直线伤害的激光。',
+    rarity: 'epic',
+    weight: 5,
+  },
+  {
+    id: 'unlockNova',
+    name: '环形爆炸',
+    description: '解锁或升级从玩家中心扩散的范围爆炸。',
+    rarity: 'epic',
+    weight: 5,
+  },
+  {
+    id: 'expGain',
+    name: '霓虹磁场',
+    description: '经验获取提升 15%。',
+    rarity: 'rare',
+    weight: 8,
+  },
+];

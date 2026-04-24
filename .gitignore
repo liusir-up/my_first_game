@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.idea/
+
+*.log
+*.err.log
+
+output-*.png
+.DS_Store
+Thumbs.db
