@@ -22,6 +22,7 @@ import { Renderer } from './Renderer';
 import { SaveManager } from '../storage/SaveManager';
 import { SceneManager } from './SceneManager';
 import { SettingsPanel } from '../ui/SettingsPanel';
+import { SoundManager } from './SoundManager';
 import { ToastManager } from '../ui/ToastManager';
 import { UpgradePanel } from '../ui/UpgradePanel';
 import { UpgradeSystem } from '../systems/UpgradeSystem';
@@ -64,6 +65,7 @@ export class Game {
   private readonly achievementPanel: AchievementPanel;
   private readonly collectionPanel: CollectionPanel;
   private readonly settingsPanel: SettingsPanel;
+  private readonly soundManager = new SoundManager();
   private readonly toastManager: ToastManager;
   private readonly spawnSystem = new EnemySpawnSystem();
   private readonly collisionSystem = new CollisionSystem();
@@ -103,6 +105,7 @@ export class Game {
     this.root.append(this.canvasLayer, this.uiLayer);
 
     this.save = this.saveManager.load();
+    this.soundManager.setEnabled(this.save.settings.soundEnabled);
     this.activeCharacter = getCharacter(this.save.selectedCharacterId);
     this.activeMap = getMap(this.save.selectedMapId);
     this.renderer = new Renderer(this.canvasLayer, this.camera);
@@ -142,6 +145,8 @@ export class Game {
     this.settingsPanel = new SettingsPanel(this.uiLayer, {
       onChange: (settings) => {
         this.save.settings = { ...settings };
+        this.soundManager.setEnabled(settings.soundEnabled);
+        this.soundManager.play('click');
         this.saveManager.save(this.save);
       },
       onBack: () => this.showMenu(),
@@ -186,6 +191,7 @@ export class Game {
 
     if (this.collisionSystem.updatePlayerEnemyContacts(player, this.enemies)) {
       this.hurtFlash = 1;
+      this.soundManager.play('hurt');
     }
     this.hurtFlash = Math.max(0, this.hurtFlash - delta * 3.4);
     this.levelFlash = Math.max(0, this.levelFlash - delta * 1.8);
@@ -199,6 +205,7 @@ export class Game {
     this.orbs = this.orbs.filter((orb) => !orb.collected);
     if (gainedExp > 0 && this.levelSystem.addExp(player, gainedExp)) {
       this.eventBus.emit('playerLevelUp', { level: player.stats.level, run: this.run });
+      this.soundManager.play('levelUp');
       this.openUpgrade();
     }
 
@@ -229,6 +236,7 @@ export class Game {
         levelFlash: 0,
         bossMessage: '',
         map: this.activeMap,
+        settings: this.save.settings,
         paused: true,
       });
       return;
@@ -245,6 +253,7 @@ export class Game {
       levelFlash: this.levelFlash,
       bossMessage: this.bossMessageTimer > 0 ? this.bossMessage : '',
       map: this.activeMap,
+      settings: this.save.settings,
       paused: this.mode !== 'playing',
     });
     if (this.mode === 'playing' || this.mode === 'upgrade') {
@@ -289,6 +298,7 @@ export class Game {
         return;
       }
       this.upgradeSystem.apply(this.player, option);
+      this.soundManager.play('click');
       this.eventBus.emit('upgradePicked', { option });
       const weaponType = this.upgradeSystem.getWeaponTypeForUpgrade(option.id);
       if (weaponType && !this.save.unlockedWeapons.includes(weaponType)) {

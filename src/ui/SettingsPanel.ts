@@ -21,7 +21,7 @@ export class SettingsPanel {
       if (target.name === 'particlesEnabled') this.settings.particlesEnabled = target.checked;
       if (target.name === 'lowPerformanceMode') this.settings.lowPerformanceMode = target.checked;
       if (target.name === 'quality') this.settings.quality = target.checked ? 'low' : 'high';
-      this.actions.onChange(this.settings);
+      this.actions.onChange({ ...this.settings });
       this.render(this.settings);
     });
     this.element.addEventListener('click', (event) => {
@@ -44,11 +44,11 @@ export class SettingsPanel {
       <div class="list-panel settings-panel">
         <p class="eyebrow">设置</p>
         <h2>游戏设置</h2>
-        <label><span>音效开关（预留）</span><input type="checkbox" name="soundEnabled" ${settings.soundEnabled ? 'checked' : ''}></label>
+        <label><span>音效开关</span><input type="checkbox" name="soundEnabled" ${settings.soundEnabled ? 'checked' : ''}></label>
         <label><span>显示伤害数字</span><input type="checkbox" name="showDamageNumbers" ${settings.showDamageNumbers ? 'checked' : ''}></label>
         <label><span>粒子效果</span><input type="checkbox" name="particlesEnabled" ${settings.particlesEnabled ? 'checked' : ''}></label>
-        <label><span>低性能模式</span><input type="checkbox" name="lowPerformanceMode" ${settings.lowPerformanceMode ? 'checked' : ''}></label>
-        <label><span>低画质</span><input type="checkbox" name="quality" ${settings.quality === 'low' ? 'checked' : ''}></label>
+        <label><span>低性能模式（减少敌人和粒子）</span><input type="checkbox" name="lowPerformanceMode" ${settings.lowPerformanceMode ? 'checked' : ''}></label>
+        <label><span>低画质（减少背景粒子和发光）</span><input type="checkbox" name="quality" ${settings.quality === 'low' ? 'checked' : ''}></label>
         <button data-back>返回</button>
       </div>
     `;

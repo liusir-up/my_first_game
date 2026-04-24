@@ -3,7 +3,7 @@ import type { MapConfig } from '../config/mapConfig';
 import type { Enemy } from '../entities/Enemy';
 import type { ExpOrb } from '../entities/ExpOrb';
 import type { Player } from '../entities/Player';
-import type { DamageNumber, Particle } from '../utils/types';
+import type { DamageNumber, GameSettings, Particle } from '../utils/types';
 import { worldBounds } from '../config/gameBalance';
 import type { Camera } from './Camera';
 
@@ -18,6 +18,7 @@ export interface RenderState {
   levelFlash: number;
   bossMessage: string;
   map: MapConfig;
+  settings: GameSettings;
   paused: boolean;
 }
 
@@ -47,7 +48,7 @@ export class Renderer {
     const ctx = this.ctx;
     ctx.save();
     ctx.clearRect(0, 0, this.camera.width, this.camera.height);
-    this.drawBackground(state.elapsed, state.map);
+    this.drawBackground(state.elapsed, state.map, state.settings);
     this.drawWorldBounds();
     state.combat.flameZones.forEach((zone) => {
       const p = this.camera.worldToScreen(zone.position);
@@ -69,7 +70,7 @@ export class Renderer {
       ctx.globalAlpha = alpha;
       ctx.strokeStyle = '#7df9ff';
       ctx.shadowColor = '#7df9ff';
-      ctx.shadowBlur = 28;
+      ctx.shadowBlur = state.settings.quality === 'low' ? 8 : 28;
       ctx.lineWidth = beam.width * 2;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -84,7 +85,7 @@ export class Renderer {
       ctx.save();
       ctx.strokeStyle = `rgba(216, 180, 254, ${alpha})`;
       ctx.shadowColor = '#d8b4fe';
-      ctx.shadowBlur = 32;
+      ctx.shadowBlur = state.settings.quality === 'low' ? 8 : 32;
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.arc(p.x, p.y, wave.radius, 0, Math.PI * 2);
@@ -108,7 +109,12 @@ export class Renderer {
       this.drawGlowCircle(p.x, p.y, 14, '#9cfffb', 22);
     });
     this.drawPlayer(state.player);
-    state.combat.particles.forEach((particle) => this.drawParticle(particle));
+    if (state.settings.particlesEnabled) {
+      const particles = state.settings.lowPerformanceMode
+        ? state.combat.particles.slice(0, 80)
+        : state.combat.particles;
+      particles.forEach((particle) => this.drawParticle(particle, state.settings));
+    }
     state.damageNumbers.forEach((number) => this.drawDamageNumber(number));
     if (state.hurtFlash > 0) {
       ctx.fillStyle = `rgba(255, 48, 80, ${state.hurtFlash * 0.28})`;
@@ -150,7 +156,7 @@ export class Renderer {
     this.camera.resize(width, height);
   };
 
-  private drawBackground(elapsed: number, map: MapConfig): void {
+  private drawBackground(elapsed: number, map: MapConfig, settings: GameSettings): void {
     const ctx = this.ctx;
     const gradient = ctx.createLinearGradient(0, 0, this.camera.width, this.camera.height);
     gradient.addColorStop(0, map.backgroundA);
@@ -177,7 +183,8 @@ export class Renderer {
       ctx.stroke();
     }
 
-    for (let i = 0; i < 28; i += 1) {
+    const particleCount = settings.quality === 'low' || settings.lowPerformanceMode ? 10 : 28;
+    for (let i = 0; i < particleCount; i += 1) {
       const x = (i * 137 + elapsed * 18) % this.camera.width;
       const y = (i * 89 + elapsed * 11) % this.camera.height;
       ctx.fillStyle = `rgba(125, 249, 255, ${0.08 + (i % 4) * 0.025})`;
@@ -242,7 +249,7 @@ export class Renderer {
     this.ctx.fillText(Math.ceil(number.value).toString(), p.x, p.y - (1 - alpha) * 24);
   }
 
-  private drawParticle(particle: Particle): void {
+  private drawParticle(particle: Particle, settings: GameSettings): void {
     const p = this.camera.worldToScreen(particle.position);
     const alpha = Math.max(0, particle.life / particle.maxLife);
     this.ctx.fillStyle = particle.color.replace(')', `, ${alpha})`).startsWith('rgb')
@@ -250,7 +257,7 @@ export class Renderer {
       : particle.color;
     this.ctx.save();
     this.ctx.globalAlpha = alpha;
-    this.drawGlowCircle(p.x, p.y, particle.radius, particle.color, 12);
+    this.drawGlowCircle(p.x, p.y, particle.radius, particle.color, settings.quality === 'low' ? 3 : 12);
     this.ctx.restore();
   }
 

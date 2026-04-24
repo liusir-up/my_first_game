@@ -24,7 +24,7 @@ export class MainMenu {
       <div class="menu-actions">
         <button class="primary" data-start>开始游戏</button>
         <button data-meta>永久强化</button>
-        <button data-settings>设置（预留）</button>
+        <button data-settings>设置</button>
         <button data-achievements>成就</button>
         <button data-collection>图鉴</button>
         <button data-reset>重置存档</button>
