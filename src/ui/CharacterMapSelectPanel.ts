@@ -1,3 +1,4 @@
+import { playerShipAssets } from '../assets/gameAssets';
 import { getAllCharacters } from '../registries/CharacterRegistry';
 import { getAllMaps } from '../registries/MapRegistry';
 import type { CharacterId, MapId, SaveData } from '../utils/types';
@@ -46,26 +47,31 @@ export class CharacterMapSelectPanel {
       <div class="selection-layout">
         <div class="selection-header">
           <div>
-            <p class="eyebrow">出战准备</p>
-            <h2>选择角色与地图</h2>
+            <p class="eyebrow">出击准备</p>
+            <h2>选择战机与战区</h2>
           </div>
-          <strong class="gold-chip">${save.totalGold} 金币</strong>
+          <strong class="gold-chip">${save.totalGold} 合金币</strong>
         </div>
         <div class="selection-section">
-          <h3>角色</h3>
+          <h3>战机</h3>
           <div class="selection-grid">
             ${characters.map((character) => {
               const unlocked = save.unlockedCharacters.includes(character.id);
               const selected = save.selectedCharacterId === character.id;
               return `
-                <article class="select-card ${selected ? 'selected' : ''}">
-                  <strong>${character.name}</strong>
-                  <span>${character.description}</span>
-                  <em>${character.passive}</em>
+                <article class="select-card character-card ${selected ? 'selected' : ''}">
+                  <div class="character-visual">
+                    <img src="${playerShipAssets[character.id]}" alt="" />
+                  </div>
+                  <div class="character-copy">
+                    <strong>${character.name}</strong>
+                    <span>${character.description}</span>
+                    <em>${character.passive}</em>
+                  </div>
                   ${
                     unlocked
-                      ? `<button ${selected ? 'disabled' : ''} data-character="${character.id}">${selected ? '已选择' : '选择'}</button>`
-                      : `<button ${save.totalGold < character.unlockCost ? 'disabled' : ''} data-unlock-character="${character.id}">解锁 ${character.unlockCost} 金币</button>`
+                      ? `<button ${selected ? 'disabled' : ''} data-character="${character.id}">${selected ? '已部署' : '部署战机'}</button>`
+                      : `<button ${save.totalGold < character.unlockCost ? 'disabled' : ''} data-unlock-character="${character.id}">解锁 ${character.unlockCost} 合金币</button>`
                   }
                 </article>
               `;
@@ -73,21 +79,21 @@ export class CharacterMapSelectPanel {
           </div>
         </div>
         <div class="selection-section">
-          <h3>地图</h3>
+          <h3>战区</h3>
           <div class="selection-grid">
             ${maps.map((map) => `
-              <article class="select-card ${save.selectedMapId === map.id ? 'selected' : ''}">
+              <article class="select-card map-card ${save.selectedMapId === map.id ? 'selected' : ''}">
                 <strong>${map.name}</strong>
                 <span>${map.description}</span>
                 <button ${save.selectedMapId === map.id ? 'disabled' : ''} data-map="${map.id}">
-                  ${save.selectedMapId === map.id ? '已选择' : '选择地图'}
+                  ${save.selectedMapId === map.id ? '已锁定' : '锁定战区'}
                 </button>
               </article>
             `).join('')}
           </div>
         </div>
         <div class="modal-actions">
-          <button class="primary" data-start-run>开始战斗</button>
+          <button class="primary" data-start-run>开始出击</button>
           <button data-back>返回</button>
         </div>
       </div>

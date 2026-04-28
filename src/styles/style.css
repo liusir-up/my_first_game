@@ -96,10 +96,21 @@ button.primary {
 
 .main-menu {
   text-align: center;
+  gap: 18px;
 }
 
 .title-stack {
-  max-width: 780px;
+  max-width: 880px;
+}
+
+.title-decoration {
+  width: min(520px, 82vw);
+  height: clamp(86px, 11vw, 132px);
+  object-fit: cover;
+  object-position: center 38%;
+  margin-bottom: -2px;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 24px rgba(125, 249, 255, 0.32));
 }
 
 .eyebrow {
@@ -134,7 +145,7 @@ h2 {
 
 .subtitle {
   max-width: 660px;
-  margin: 20px auto 0;
+  margin: 16px auto 0;
   color: #c7d2fe;
   font-size: 18px;
   line-height: 1.6;
@@ -149,14 +160,47 @@ h2 {
 }
 
 .control-card {
-  display: grid;
-  gap: 8px;
-  width: min(520px, 100%);
+  position: relative;
+  display: flex;
+  width: min(560px, 100%);
+  min-height: 72px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  overflow: hidden;
   border: 1px solid rgba(148, 163, 184, 0.24);
   border-radius: 8px;
-  padding: 16px 18px;
+  padding: 14px 22px;
   color: #cbd5e1;
   background: rgba(8, 13, 31, 0.72);
+}
+
+.control-card > strong,
+.control-card > span {
+  position: relative;
+  z-index: 1;
+}
+
+.control-card > strong {
+  flex: 0 0 auto;
+  color: #ffffff;
+}
+
+.control-card > span {
+  max-width: 390px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.panel-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  opacity: 0.48;
+  pointer-events: none;
 }
 
 .hud {
@@ -165,7 +209,7 @@ h2 {
   left: 18px;
   right: 18px;
   display: grid;
-  grid-template-columns: minmax(230px, 340px) 1fr auto 124px;
+  grid-template-columns: minmax(250px, 360px) 1fr 124px;
   gap: 14px;
   align-items: start;
   pointer-events: none;
@@ -226,13 +270,32 @@ h2 {
 }
 
 .hud-stats {
-  justify-content: center;
+  justify-content: flex-start;
   color: #e2e8f0;
+  font-size: 12px;
   font-weight: 800;
+}
+
+.gold-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gold-stat img,
+.weapon-icon,
+.list-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 
 .hud-stats span,
 .weapon-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border-radius: 999px;
   padding: 6px 10px;
   background: rgba(15, 23, 42, 0.78);
@@ -253,7 +316,8 @@ h2 {
 
 .weapon-strip {
   justify-content: flex-end;
-  max-width: 520px;
+  justify-self: end;
+  max-width: min(520px, 46vw);
   color: #cffafe;
   font-size: 13px;
 }
@@ -303,6 +367,14 @@ h2 {
   padding: 18px;
   text-align: left;
   white-space: normal;
+}
+
+.upgrade-icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(125, 249, 255, 0.14);
 }
 
 .upgrade-card strong {
@@ -394,6 +466,14 @@ h2 {
   align-items: center;
 }
 
+.meta-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  align-items: center;
+}
+
 .gold-chip {
   border-radius: 999px;
   padding: 10px 14px;
@@ -403,28 +483,57 @@ h2 {
 
 .meta-list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  width: min(980px, 100%);
+  width: min(1040px, 100%);
 }
 
 .meta-item {
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 16px;
-  align-items: center;
+  grid-template-rows: 1fr auto auto;
+  gap: 14px;
+  align-items: stretch;
   border: 1px solid rgba(125, 249, 255, 0.18);
   border-radius: 8px;
-  padding: 14px;
+  padding: 16px;
   background: rgba(5, 10, 24, 0.72);
 }
 
-.meta-item div {
+.meta-copy {
   display: grid;
   gap: 5px;
 }
 
 .meta-item span {
   color: #cbd5e1;
+}
+
+.meta-progress {
+  display: grid;
+  gap: 8px;
+}
+
+.meta-progress span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.meta-dots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12px, 1fr));
+  gap: 5px;
+}
+
+.meta-dots i {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+}
+
+.meta-dots i.filled {
+  background: linear-gradient(90deg, #54f4ff, #b6ff4d);
+  box-shadow: 0 0 10px rgba(84, 244, 255, 0.28);
 }
 
 .selection-layout,
@@ -456,7 +565,7 @@ h2 {
 
 .selection-section h3,
 .list-panel h3 {
-  margin: 6px 0 0;
+  margin: 6px 0 10px;
   color: #e0faff;
 }
 
@@ -465,6 +574,7 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+  align-items: stretch;
 }
 
 .select-card,
@@ -472,11 +582,49 @@ h2 {
   display: grid;
   gap: 10px;
   align-content: start;
-  min-height: 150px;
   border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 8px;
   padding: 16px;
   background: rgba(15, 23, 42, 0.62);
+}
+
+.character-card {
+  grid-template-rows: auto 1fr auto;
+  min-height: 260px;
+}
+
+.character-visual {
+  display: grid;
+  place-items: center;
+  height: 92px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 249, 255, 0.16);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(84, 244, 255, 0.18), transparent 58%),
+    rgba(2, 6, 18, 0.46);
+}
+
+.character-visual img {
+  width: 118px;
+  height: 118px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(125, 249, 255, 0.2));
+}
+
+.character-copy {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.map-card {
+  grid-template-rows: auto minmax(48px, auto) auto;
+  min-height: 160px;
+}
+
+.list-card {
+  min-height: 150px;
 }
 
 .select-card.selected,
@@ -497,10 +645,22 @@ h2 {
   line-height: 1.45;
 }
 
+.list-card strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .select-card em,
 .list-card em {
   color: #7df9ff;
   font-style: normal;
+}
+
+.select-card button {
+  align-self: end;
+  width: 100%;
+  margin-top: auto;
 }
 
 .settings-panel label {
@@ -579,6 +739,15 @@ h2 {
     width: min(360px, calc(100% - 28px));
   }
 
+  .control-card {
+    display: grid;
+    gap: 8px;
+  }
+
+  .control-card > span {
+    text-align: center;
+  }
+
   .minimap {
     display: none;
   }
@@ -590,7 +759,7 @@ h2 {
 
   .upgrade-grid,
   .result-grid,
-  .meta-item,
+  .meta-list,
   .selection-grid,
   .list-grid {
     grid-template-columns: 1fr;

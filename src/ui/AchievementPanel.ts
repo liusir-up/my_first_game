@@ -18,8 +18,8 @@ export class AchievementPanel {
   show(save: SaveData): void {
     this.element.innerHTML = `
       <div class="list-panel">
-        <p class="eyebrow">成就</p>
-        <h2>成就列表</h2>
+        <p class="eyebrow">战绩</p>
+        <h2>战绩档案</h2>
         <div class="list-grid">
           ${achievementConfigs.map((achievement) => {
             const unlocked = save.achievements.includes(achievement.id);
@@ -27,7 +27,7 @@ export class AchievementPanel {
               <article class="list-card ${unlocked ? 'unlocked' : 'locked'}">
                 <strong>${achievement.name}</strong>
                 <span>${achievement.description}</span>
-                <em>${unlocked ? '已完成' : `奖励 ${achievement.rewardGold} 金币`}</em>
+                <em>${unlocked ? '已完成' : `奖励 ${achievement.rewardGold} 合金币`}</em>
               </article>
             `;
           }).join('')}

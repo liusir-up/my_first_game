@@ -24,6 +24,7 @@ export class SceneManager {
 
   switchTo(id: SceneId): void {
     if (this.activeScene === id) {
+      this.scenes.get(id)?.show();
       return;
     }
     if (this.activeScene) {

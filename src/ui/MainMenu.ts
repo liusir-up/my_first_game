@@ -1,3 +1,4 @@
+import { uiAssets } from '../assets/gameAssets';
 import type { SaveData } from '../utils/types';
 
 export interface MainMenuActions {
@@ -17,21 +18,23 @@ export class MainMenu {
     this.element.className = 'screen main-menu';
     this.element.innerHTML = `
       <div class="title-stack">
-        <p class="eyebrow">霓虹 Roguelite 生存</p>
-        <h1>Survivor Arena</h1>
-        <p class="subtitle">移动、求生、升级，并把每一次失败都转化为永久成长。</p>
+        <img class="title-decoration" src="${uiAssets.titleDecoration}" alt="" />
+        <p class="eyebrow">自动火力空战生存</p>
+        <h1>星穹突击队</h1>
+        <p class="subtitle">驾驶战机穿越无人机群，回收数据芯片与合金币，把每次出击转化为机库改装。</p>
       </div>
       <div class="menu-actions">
-        <button class="primary" data-start>开始游戏</button>
-        <button data-meta>永久强化</button>
-        <button data-settings>设置</button>
-        <button data-achievements>成就</button>
-        <button data-collection>图鉴</button>
-        <button data-reset>重置存档</button>
+        <button class="primary" data-start>出击准备</button>
+        <button data-meta>机库改装</button>
+        <button data-settings>系统设置</button>
+        <button data-achievements>战绩</button>
+        <button data-collection>资料库</button>
+        <button data-reset>重置档案</button>
       </div>
       <div class="control-card">
-        <strong>操作说明</strong>
-        <span>使用 WASD 或方向键移动。武器会自动攻击附近的敌人。</span>
+        <img class="panel-frame" src="${uiAssets.techPanelFrame}" alt="" />
+        <strong>飞行控制</strong>
+        <span>使用 WASD 或方向键移动。武器系统会自动锁定并攻击附近敌机。</span>
       </div>
     `;
     this.element.querySelector<HTMLButtonElement>('[data-start]')!.addEventListener('click', actions.onStart);

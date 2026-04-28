@@ -42,13 +42,13 @@ export class SettingsPanel {
   private render(settings: GameSettings): void {
     this.element.innerHTML = `
       <div class="list-panel settings-panel">
-        <p class="eyebrow">设置</p>
-        <h2>游戏设置</h2>
+        <p class="eyebrow">系统设置</p>
+        <h2>作战设置</h2>
         <label><span>音效开关</span><input type="checkbox" name="soundEnabled" ${settings.soundEnabled ? 'checked' : ''}></label>
         <label><span>显示伤害数字</span><input type="checkbox" name="showDamageNumbers" ${settings.showDamageNumbers ? 'checked' : ''}></label>
-        <label><span>粒子效果</span><input type="checkbox" name="particlesEnabled" ${settings.particlesEnabled ? 'checked' : ''}></label>
-        <label><span>低性能模式（减少敌人和粒子）</span><input type="checkbox" name="lowPerformanceMode" ${settings.lowPerformanceMode ? 'checked' : ''}></label>
-        <label><span>低画质（减少背景粒子和发光）</span><input type="checkbox" name="quality" ${settings.quality === 'low' ? 'checked' : ''}></label>
+        <label><span>粒子特效</span><input type="checkbox" name="particlesEnabled" ${settings.particlesEnabled ? 'checked' : ''}></label>
+        <label><span>低性能模式（减少敌机和粒子）</span><input type="checkbox" name="lowPerformanceMode" ${settings.lowPerformanceMode ? 'checked' : ''}></label>
+        <label><span>低画质（减少背景星尘和发光）</span><input type="checkbox" name="quality" ${settings.quality === 'low' ? 'checked' : ''}></label>
         <button data-back>返回</button>
       </div>
     `;

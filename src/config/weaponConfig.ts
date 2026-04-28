@@ -14,8 +14,8 @@ export interface WeaponConfig {
 export const weaponConfigs: Record<WeaponType, WeaponConfig> = {
   magicMissile: {
     type: 'magicMissile',
-    name: '魔法飞弹',
-    icon: '✦',
+    name: '脉冲导弹',
+    icon: '◆',
     cooldown: 0.85,
     damageMultiplier: 1,
     range: 620,
@@ -23,7 +23,7 @@ export const weaponConfigs: Record<WeaponType, WeaponConfig> = {
   },
   orbitShield: {
     type: 'orbitShield',
-    name: '旋转护盾',
+    name: '环绕护卫机',
     icon: '⟳',
     cooldown: 0.25,
     damageMultiplier: 0.65,
@@ -33,8 +33,8 @@ export const weaponConfigs: Record<WeaponType, WeaponConfig> = {
   },
   flameZone: {
     type: 'flameZone',
-    name: '火焰区域',
-    icon: '🔥',
+    name: '电磁雷区',
+    icon: '◉',
     cooldown: 3.4,
     damageMultiplier: 0.35,
     range: 190,
@@ -43,7 +43,7 @@ export const weaponConfigs: Record<WeaponType, WeaponConfig> = {
   },
   shotgun: {
     type: 'shotgun',
-    name: '散射射击',
+    name: '扇形弹幕',
     icon: '≋',
     cooldown: 1.35,
     damageMultiplier: 0.62,
@@ -53,7 +53,7 @@ export const weaponConfigs: Record<WeaponType, WeaponConfig> = {
   },
   laserBeam: {
     type: 'laserBeam',
-    name: '激光射线',
+    name: '聚能激光',
     icon: '━',
     cooldown: 3.8,
     damageMultiplier: 0.48,
@@ -63,8 +63,8 @@ export const weaponConfigs: Record<WeaponType, WeaponConfig> = {
   },
   nova: {
     type: 'nova',
-    name: '环形爆炸',
-    icon: '◎',
+    name: '过载震爆',
+    icon: '◇',
     cooldown: 5.2,
     damageMultiplier: 1.15,
     range: 260,

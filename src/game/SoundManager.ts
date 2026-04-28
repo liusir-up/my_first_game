@@ -1,5 +1,9 @@
 export type SoundCue = 'click' | 'levelUp' | 'hurt' | 'achievement' | 'boss';
 
+type AudioWindow = Window & typeof globalThis & {
+  webkitAudioContext?: typeof AudioContext;
+};
+
 const cueConfig: Record<SoundCue, { frequency: number; duration: number; gain: number }> = {
   click: { frequency: 520, duration: 0.045, gain: 0.025 },
   levelUp: { frequency: 880, duration: 0.14, gain: 0.045 },
@@ -49,7 +53,8 @@ export class SoundManager {
     if (this.context) {
       return this.context;
     }
-    const AudioContextCtor = window.AudioContext ?? window.webkitAudioContext;
+    const audioWindow = window as AudioWindow;
+    const AudioContextCtor = audioWindow.AudioContext ?? audioWindow.webkitAudioContext;
     if (!AudioContextCtor) {
       return null;
     }

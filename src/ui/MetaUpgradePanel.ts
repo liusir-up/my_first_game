@@ -40,10 +40,13 @@ export class MetaUpgradePanel {
     this.element.innerHTML = `
       <div class="meta-header">
         <div>
-          <p class="eyebrow">永久成长</p>
-          <h2>强化核心</h2>
+          <p class="eyebrow">机库改装</p>
+          <h2>永久舰载模块</h2>
         </div>
-        <strong class="gold-chip">${save.totalGold} 金币</strong>
+        <div class="meta-header-actions">
+          <strong class="gold-chip">${save.totalGold} 合金币</strong>
+          <button data-back>返回</button>
+        </div>
       </div>
       <div class="meta-list">
         ${metaUpgradeConfigs
@@ -51,22 +54,27 @@ export class MetaUpgradePanel {
             const level = save.meta[config.id];
             const cost = this.metaSystem.getCost(config.id, save);
             const disabled = level >= config.maxLevel || save.totalGold < cost;
+            const levelDots = Array.from({ length: config.maxLevel }, (_, index) =>
+              `<i class="${index < level ? 'filled' : ''}"></i>`
+            ).join('');
             return `
               <div class="meta-item">
-                <div>
+                <div class="meta-copy">
                   <strong>${config.name}</strong>
                   <span>${config.description}</span>
                 </div>
-                <span>等级 ${level}/${config.maxLevel}</span>
+                <div class="meta-progress" aria-label="等级 ${level}/${config.maxLevel}">
+                  <span>等级 ${level}/${config.maxLevel}</span>
+                  <div class="meta-dots">${levelDots}</div>
+                </div>
                 <button ${disabled ? 'disabled' : ''} data-buy="${config.id}">
-                  ${level >= config.maxLevel ? '已满级' : `${cost} 金币`}
+                  ${level >= config.maxLevel ? '已满级' : `${cost} 合金币`}
                 </button>
               </div>
             `;
           })
           .join('')}
       </div>
-      <button data-back>返回</button>
     `;
   }
 }

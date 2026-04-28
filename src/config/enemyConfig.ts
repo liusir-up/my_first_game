@@ -17,7 +17,7 @@ export interface EnemyConfig {
 export const enemyConfigs: Record<EnemyType, EnemyConfig> = {
   grunt: {
     type: 'grunt',
-    name: '游荡者',
+    name: '侦察无人机',
     maxHp: 32,
     moveSpeed: 92,
     damage: 10,
@@ -26,11 +26,11 @@ export const enemyConfigs: Record<EnemyType, EnemyConfig> = {
     goldChance: 0.25,
     goldMin: 1,
     goldMax: 3,
-    color: '#ff4d8d',
+    color: '#38bdf8',
   },
   runner: {
     type: 'runner',
-    name: '疾行者',
+    name: '高速追猎机',
     maxHp: 24,
     moveSpeed: 145,
     damage: 7,
@@ -39,11 +39,11 @@ export const enemyConfigs: Record<EnemyType, EnemyConfig> = {
     goldChance: 0.2,
     goldMin: 1,
     goldMax: 2,
-    color: '#39ff88',
+    color: '#22c55e',
   },
   tank: {
     type: 'tank',
-    name: '重甲怪',
+    name: '重甲炮艇',
     maxHp: 90,
     moveSpeed: 62,
     damage: 18,
@@ -52,11 +52,11 @@ export const enemyConfigs: Record<EnemyType, EnemyConfig> = {
     goldChance: 0.45,
     goldMin: 2,
     goldMax: 6,
-    color: '#ffb02e',
+    color: '#f59e0b',
   },
   boss: {
     type: 'boss',
-    name: '竞技场守卫',
+    name: '泰坦母舰',
     maxHp: 520,
     moveSpeed: 72,
     damage: 24,
@@ -65,6 +65,6 @@ export const enemyConfigs: Record<EnemyType, EnemyConfig> = {
     goldChance: 1,
     goldMin: 18,
     goldMax: 32,
-    color: '#b95cff',
+    color: '#a855f7',
   },
 };

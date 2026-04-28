@@ -27,17 +27,17 @@ export class GameOverPanel {
   show(run: RunStats): void {
     this.element.innerHTML = `
       <div class="modal-panel game-over-panel">
-        <p class="eyebrow danger">本局结束</p>
-        <h2>游戏结束</h2>
+        <p class="eyebrow danger">出击结束</p>
+        <h2>战机失联</h2>
         <div class="result-grid">
-          <span>存活时间<strong>${formatTime(run.elapsed)}</strong></span>
-          <span>击杀数<strong>${run.kills}</strong></span>
-          <span>最高连击<strong>${run.maxCombo}</strong></span>
-          <span>获得金币<strong>${run.goldEarned}</strong></span>
-          <span>本局等级<strong>${run.levelReached}</strong></span>
+          <span>作战时间<strong>${formatTime(run.elapsed)}</strong></span>
+          <span>击坠数<strong>${run.kills}</strong></span>
+          <span>最高连锁<strong>${run.maxCombo}</strong></span>
+          <span>回收合金币<strong>${run.goldEarned}</strong></span>
+          <span>系统等级<strong>${run.levelReached}</strong></span>
         </div>
         <div class="modal-actions">
-          <button class="primary" data-retry>再来一局</button>
+          <button class="primary" data-retry>再次出击</button>
           <button data-menu>返回主菜单</button>
         </div>
       </div>

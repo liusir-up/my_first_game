@@ -41,7 +41,7 @@ export class EnemySpawnSystem {
     if (this.bossTimer >= spawnBalance.bossInterval) {
       this.bossTimer = 0;
       enemies.push(this.createEnemy('boss', playerPosition, elapsed));
-      this.announcements.push('Boss 已进入竞技场！');
+      this.announcements.push('泰坦母舰已跃迁入场！');
       return;
     }
 

@@ -179,7 +179,6 @@ export class Game {
     if (announcements.length > 0) {
       this.bossMessage = announcements[announcements.length - 1];
       this.bossMessageTimer = 3.2;
-      this.eventBus.emit('bossSpawn', { message: this.bossMessage });
     }
 
     this.enemies.forEach((enemy) => enemy.update(delta, player.position));
@@ -338,7 +337,7 @@ export class Game {
             y: enemy.position.y + Math.sin((Math.PI * 2 * i) / 8) * 28,
           }, Math.floor(enemy.exp * 0.35)));
         }
-        this.bossMessage = 'Boss 被击败！选择一项高级强化。';
+        this.bossMessage = '泰坦母舰已击毁！选择一项高级舰载强化。';
         this.bossMessageTimer = 3.2;
         this.eventBus.emit('bossDefeated', { run: this.run });
         this.achievementSystem.evaluate(this.save, this.run, player, true);
@@ -407,7 +406,7 @@ export class Game {
   }
 
   private resetSave(): void {
-    const confirmed = window.confirm('确定要重置所有永久成长、成就和图鉴记录吗？');
+    const confirmed = window.confirm('确定要重置所有机库改装、战绩和资料库记录吗？');
     if (!confirmed) {
       return;
     }
@@ -437,7 +436,7 @@ export class Game {
     this.save.selectedCharacterId = id;
     this.activeCharacter = character;
     this.saveManager.save(this.save);
-    this.toastManager.show(`已解锁角色：${character.name}`, 'success');
+    this.toastManager.show(`已解锁战机：${character.name}`, 'success');
     this.selectionPanel.render(this.save);
   }
 
@@ -461,9 +460,8 @@ export class Game {
   }
 
   private registerEvents(): void {
-    this.eventBus.on('bossSpawn', ({ message }) => this.toastManager.show(message, 'danger'));
     this.eventBus.on('achievementUnlocked', ({ name, rewardGold }) => {
-      this.toastManager.show(`成就达成：${name}，奖励 ${rewardGold} 金币`, 'success');
+      this.toastManager.show(`战绩达成：${name}，奖励 ${rewardGold} 合金币`, 'success');
       this.saveManager.save(this.save);
     });
   }

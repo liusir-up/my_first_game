@@ -1,11 +1,12 @@
 import { basePlayerStats } from '../config/playerConfig';
 import type { CharacterConfig } from '../config/characterConfig';
-import type { PlayerStats, Vector2, WeaponType } from '../utils/types';
+import type { CharacterId, PlayerStats, Vector2, WeaponType } from '../utils/types';
 import { clamp, normalize } from '../utils/math';
 import { worldBounds } from '../config/gameBalance';
 import type { SaveData } from '../utils/types';
 
 export class Player {
+  readonly characterId: CharacterId;
   position: Vector2 = { x: 0, y: 0 };
   velocity: Vector2 = { x: 0, y: 0 };
   radius = 18;
@@ -14,6 +15,7 @@ export class Player {
   invulnerableTimer = 0;
 
   constructor(save: SaveData, character?: CharacterConfig) {
+    this.characterId = character?.id ?? save.selectedCharacterId;
     const meta = save.meta;
     const maxHpBonus = meta.maxHp * 12;
     const attackBonus = 1 + meta.attackPower * 0.06;
